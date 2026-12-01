@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { productos, catPorId, foto, soles, waLink, base, agotado, avisameTexto, negocio, type Producto } from '../../lib/datos';
+import { productos, catPorId, foto, fotosDe, soles, waLink, base, agotado, avisameTexto, negocio, type Producto } from '../../lib/datos';
 import { tituloProducto, descripcionProducto, schemaProducto, apodosDe } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -19,6 +19,7 @@ const specs = [
   ['Recojo', negocio.recojo],
 ].filter(([, v]) => v) as [string, string][];
 const sinStock = agotado(p.id);
+const fotos = fotosDe(p);
 const parecidos = productos.filter((x) => x.cat === p.cat && x.id !== p.id && x.foto && !agotado(x.id))
   .sort((a, b) => Math.abs(a.precio - p.precio) - Math.abs(b.precio - p.precio)).slice(0, 4);
 ---
@@ -29,11 +30,32 @@ const parecidos = productos.filter((x) => x.cat === p.cat && x.id !== p.id && x.
   </nav>
 
   <section class="wrap pd">
-    <div class:list={['pd__pic', { 'pd__pic--agotado': sinStock }]} data-tilt="6">
-      <div class="pd__img">
-        {p.foto ? <img src={foto(p)} alt={p.nombre} width="900" height="900" fetchpriority="high" /> : <span class="nopic">{p.nombre}</span>}
+    {fotos.length > 1 ? (
+      // varias fotos: se desliza con el dedo (celular) o con las flechas (computadora)
+      <div class:list={['pd__pic', 'galeria', { 'pd__pic--agotado': sinStock }]} data-galeria>
+        <div class="pd__img galeria__pista" tabindex="0" aria-label={`Fotos de ${p.nombre}`}>
+          {fotos.map((f, i) => (
+            <img src={f} alt={i === 0 ? p.nombre : `${p.nombre}, foto ${i + 1}`} width="900" height="900"
+              fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} decoding="async" />
+          ))}
+        </div>
+        <button type="button" class="galeria__btn galeria__btn--prev" data-dir="-1" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="galeria__btn galeria__btn--next" data-dir="1" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div class="galeria__puntos">
+          {fotos.map((_, i) => <button type="button" data-ir={i} aria-label={`Ver foto ${i + 1} de ${fotos.length}`} aria-current={i === 0 ? 'true' : undefined} />)}
+        </div>
       </div>
-    </div>
+    ) : (
+      <div class:list={['pd__pic', { 'pd__pic--agotado': sinStock }]} data-tilt="6">
+        <div class="pd__img">
+          {p.foto ? <img src={foto(p)} alt={p.nombre} width="900" height="900" fetchpriority="high" /> : <span class="nopic">{p.nombre}</span>}
+        </div>
+      </div>
+    )}
     <div class="pd__info">
       <p class="eyebrow">{cat?.nombre} · {p.marca}</p>
       <h1 class="pd__name">{p.nombre}</h1>

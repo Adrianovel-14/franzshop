@@ -393,6 +393,27 @@ export function iniciarTienda() {
     });
   }
 
+  // galería de fotos en la ficha: puntos y flechas siguen a la foto visible
+  $$('[data-galeria]').forEach((g) => {
+    const pista = $('.galeria__pista', g)!;
+    const puntos = $$<HTMLButtonElement>('[data-ir]', g);
+    const prev = $<HTMLButtonElement>('[data-dir="-1"]', g)!, next = $<HTMLButtonElement>('[data-dir="1"]', g)!;
+    const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const ir = (i: number) => pista.scrollTo({ left: Math.max(0, Math.min(puntos.length - 1, i)) * pista.clientWidth });
+    const pintar = () => {
+      const i = actual();
+      puntos.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      prev.disabled = i === 0; next.disabled = i === puntos.length - 1;
+    };
+    pista.addEventListener('scroll', () => requestAnimationFrame(pintar), { passive: true });
+    puntos.forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.ir))));
+    [prev, next].forEach((b) => b.addEventListener('click', () => ir(actual() + Number(b.dataset.dir))));
+    pista.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(actual() + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    pintar();
+  });
+
   const setTop = () => document.documentElement.style.setProperty('--sticky-top', ($('.header') as HTMLElement).offsetHeight + 'px');
   setTop(); addEventListener('resize', setTop);
   sync();

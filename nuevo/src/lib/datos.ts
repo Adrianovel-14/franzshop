@@ -24,7 +24,7 @@ function leer(archivo: string) {
   runInNewContext(readFileSync(ruta, 'utf8'), { window });
   return window;
 }
-const w = { ...leer('data.js'), ...leer('banners.js'), ...leer('agotados.js'), ...leer('diccionario.js') } as any;
+const w = { ...leer('data.js'), ...leer('banners.js'), ...leer('agotados.js'), ...leer('diccionario.js'), ...leer('fotos-extra.js') } as any;
 
 export const tienda = w.FS as { tienda: string; whatsapp: string; categorias: Categoria[]; productos: Producto[] };
 export const productos = tienda.productos;
@@ -74,6 +74,13 @@ export const avisameTexto = (p: Producto) =>
 // En la copia de GitHub Pages se toman de la tienda actual (/franzshop/fotos) para no subirlas dos veces.
 export const fotosBase = process.env.FOTOS ?? base;
 export const foto = (p?: Producto) => (p?.foto ? `${fotosBase}/${p.foto}` : '');
+// Todas las fotos de un producto: la de data.js primero y luego las de web/fotos-extra.js
+const fotosExtra: Record<string, string[]> = w.FS_FOTOS_EXTRA ?? {};
+for (const id of Object.keys(fotosExtra)) {
+  if (!porId[id]) console.warn(`[fotos-extra.js] No existe ningún producto con el código "${id}". Revisa que esté bien escrito.`);
+}
+export const fotosDe = (p: Producto) =>
+  [p.foto, ...(fotosExtra[p.id] ?? [])].filter(Boolean).map((f) => `${fotosBase}/${f}`);
 export const waLink = (texto: string) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`;
 export const minimoDe = (cat: string) => Math.min(...productos.filter((p) => p.cat === cat).map((p) => p.precio));
 
