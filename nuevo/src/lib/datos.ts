@@ -1,6 +1,7 @@
 // Lee el catálogo y las campañas de la tienda actual (web/data.js y web/banners.js).
 // Así hay una sola fuente: si cambias un precio o una oferta allí, cambia en las dos tiendas.
 import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { indexar, buscar } from './buscar';
@@ -73,14 +74,25 @@ export const avisameTexto = (p: Producto) =>
 // En franzshopp.com las fotos van dentro de la propia tienda (/fotos).
 // En la copia de GitHub Pages se toman de la tienda actual (/franzshop/fotos) para no subirlas dos veces.
 export const fotosBase = process.env.FOTOS ?? base;
-export const foto = (p?: Producto) => (p?.foto ? `${fotosBase}/${p.foto}` : '');
+// "?v=..." = huella de la foto: si cambias una foto (aunque tenga el mismo nombre), cambia la huella
+// y los navegadores la vuelven a descargar en vez de mostrar la vieja que tenían guardada.
+const huellas = new Map<string, string>();
+const conVersion = (f: string) => {
+  if (!huellas.has(f)) {
+    const ruta = resolve(process.cwd(), '../web', f);
+    huellas.set(f, existsSync(ruta) ? createHash('md5').update(readFileSync(ruta)).digest('hex').slice(0, 8) : '');
+  }
+  const v = huellas.get(f);
+  return `${fotosBase}/${f}${v ? `?v=${v}` : ''}`;
+};
+export const foto = (p?: Producto) => (p?.foto ? conVersion(p.foto) : '');
 // Todas las fotos de un producto: la de data.js primero y luego las de web/fotos-extra.js
 const fotosExtra: Record<string, string[]> = w.FS_FOTOS_EXTRA ?? {};
 for (const id of Object.keys(fotosExtra)) {
   if (!porId[id]) console.warn(`[fotos-extra.js] No existe ningún producto con el código "${id}". Revisa que esté bien escrito.`);
 }
 export const fotosDe = (p: Producto) =>
-  [p.foto, ...(fotosExtra[p.id] ?? [])].filter(Boolean).map((f) => `${fotosBase}/${f}`);
+  [p.foto, ...(fotosExtra[p.id] ?? [])].filter(Boolean).map((f) => conVersion(f as string));
 export const waLink = (texto: string) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`;
 export const minimoDe = (cat: string) => Math.min(...productos.filter((p) => p.cat === cat).map((p) => p.precio));
 
