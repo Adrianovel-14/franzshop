@@ -58,6 +58,15 @@ window.FS_DICCIONARIO = [
   'lavadora a presion = hidrolavadora',
   'compresor = compresora',
   'soplador = sopladora',
+  'aerografo = pistola de pintar',
+  'pistola de aire = herramientas para pintar, sopleteadora',
+  'kit neumatico = herramientas para pintar',
+  'neumatico = herramientas para pintar',
+  'accesorios de compresora = herramientas para pintar',
+  'calibrador de llantas = inflador',
+  'medidor de llantas = inflador',
+  'pistola de lavado = herramientas para pintar',
+  'sopleteador = sopleteadora',
 
   // Medición
   'tester = multitester',

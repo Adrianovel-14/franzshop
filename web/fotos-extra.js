@@ -9,4 +9,10 @@ window.FS_FOTOS_EXTRA = {
   'set-de-herramientas-mecanicas-172-piezas-llave-de-impacto-550nm-20v': [
     'fotos/set-de-herramientas-mecanicas-172-piezas-llave-de-impacto-550nm-20v-2.jpg',
   ],
+  'set-de-herramientas-para-pintar-5-piezas': [
+    'fotos/set-de-herramientas-para-pintar-5-piezas-2.jpg',
+  ],
+  'combo-sopladora-aspiradora-20v': [
+    'fotos/combo-sopladora-aspiradora-20v-2.jpg',
+  ],
 };
