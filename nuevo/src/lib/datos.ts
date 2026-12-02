@@ -9,6 +9,7 @@ import { indexar, buscar } from './buscar';
 export type Producto = {
   id: string; nombre: string; marca: string; cat: string; precio: number;
   potencia?: string; incluye?: string; uso?: string; texto?: string; foto?: string;
+  antes?: number; // precio normal tachado cuando el producto está en oferta (web/ofertas.js)
 };
 export type Categoria = { id: string; nombre: string; corto: string; total: number };
 export type Banner = {
@@ -25,7 +26,7 @@ function leer(archivo: string) {
   runInNewContext(readFileSync(ruta, 'utf8'), { window });
   return window;
 }
-const w = { ...leer('data.js'), ...leer('banners.js'), ...leer('agotados.js'), ...leer('diccionario.js'), ...leer('fotos-extra.js') } as any;
+const w = { ...leer('data.js'), ...leer('banners.js'), ...leer('agotados.js'), ...leer('ofertas.js'), ...leer('diccionario.js'), ...leer('fotos-extra.js') } as any;
 
 export const tienda = w.FS as { tienda: string; whatsapp: string; categorias: Categoria[]; productos: Producto[] };
 export const productos = tienda.productos;
@@ -33,6 +34,14 @@ export const categorias = tienda.categorias;
 export const whatsapp = tienda.whatsapp;
 export const porId = Object.fromEntries(productos.map((p) => [p.id, p]));
 export const catPorId = Object.fromEntries(categorias.map((c) => [c.id, c]));
+// Ofertas (web/ofertas.js): el precio pasa a ser el de oferta y el normal queda en "antes" (sale tachado).
+// Así el pedido, el buscador, el orden por precio y Google usan el precio de oferta sin tocar nada más.
+for (const [id, valor] of Object.entries((w.FS_OFERTAS ?? {}) as Record<string, unknown>)) {
+  const p = porId[id]; const oferta = Number(valor);
+  if (!p) { console.warn(`[ofertas.js] No existe ningún producto con el código "${id}". Revisa que esté bien escrito.`); continue; }
+  if (!(oferta > 0 && oferta < p.precio)) { console.warn(`[ofertas.js] "${id}": la oferta (${valor}) debe ser menor que el precio normal (${p.precio}). No se aplicó.`); continue; }
+  p.antes = p.precio; p.precio = oferta;
+}
 export const banners: Banner[] = w.FS_BANNERS ?? [];
 
 // Productos sin stock (web/agotados.js). Si un código no existe, se avisa al compilar.

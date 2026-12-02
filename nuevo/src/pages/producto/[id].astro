@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Precio from '../../components/Precio.astro';
 import { productos, catPorId, foto, fotosDe, soles, waLink, base, agotado, avisameTexto, negocio, type Producto } from '../../lib/datos';
 import { tituloProducto, descripcionProducto, schemaProducto, apodosDe } from '../../lib/seo';
 
@@ -59,7 +60,9 @@ const parecidos = productos.filter((x) => x.cat === p.cat && x.id !== p.id && x.
     <div class="pd__info">
       <p class="eyebrow">{cat?.nombre} · {p.marca}</p>
       <h1 class="pd__name">{p.nombre}</h1>
-      <p class="pd__price num">{soles(p.precio)}</p>
+      {p.antes
+        ? <p class="pd__price num"><span class="pd__oferta">Oferta</span><s class="antes"><span class="visually-hidden">Antes </span>{soles(p.antes)}</s> <span><span class="visually-hidden">Ahora </span>{soles(p.precio)}</span></p>
+        : <p class="pd__price num">{soles(p.precio)}</p>}
       {sinStock ? (
         <>
           <p class="pd__agotado"><strong>Sin stock por ahora.</strong> Escríbenos y te avisamos apenas llegue.</p>
@@ -101,7 +104,7 @@ const parecidos = productos.filter((x) => x.cat === p.cat && x.id !== p.id && x.
               <span class="card__body"><span class="card__cat">{cat?.corto}</span><span class="card__name">{x.nombre}</span></span>
             </a>
             <div class="card__foot">
-              <span class="card__price num">{soles(x.precio)}</span>
+              <Precio p={x} />
               <button type="button" class="add" data-add={x.id} aria-label={`Agregar ${x.nombre} al pedido`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span></button>
             </div>
           </li>

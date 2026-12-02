@@ -1,0 +1,10 @@
+---
+// Precio de una tarjeta de producto. Si está en oferta (web/ofertas.js), sale el precio normal tachado arriba
+// y el de oferta en rojo debajo.
+import { soles, type Producto } from '../lib/datos';
+interface Props { p: Producto }
+const { p } = Astro.props;
+---
+{p.antes
+  ? <span class="card__price card__price--oferta num"><s class="antes"><span class="visually-hidden">Antes </span>{soles(p.antes)}</s><span><span class="visually-hidden">Ahora </span>{soles(p.precio)}</span></span>
+  : <span class="card__price num">{soles(p.precio)}</span>}

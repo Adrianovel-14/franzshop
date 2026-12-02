@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Carrusel, { type Slide } from '../components/Carrusel';
 import IconoCategoria from '../components/IconoCategoria.astro';
+import Precio from '../components/Precio.astro';
 import { banners, categorias, productos, porId, foto, soles, minimoDe, base, whatsapp, agotado } from '../lib/datos';
 import { schemaInicio } from '../lib/seo';
 
@@ -15,7 +16,9 @@ const slides: Slide[] = banners.filter((b) => !b.hasta || b.hasta >= hoy).map((b
   else boton.href = ir;
   // en el carrusel no salen productos agotados
   const prods = (b.productos ?? []).map((id) => porId[id]).filter((p) => p && !agotado(p.id)).slice(0, 3).map((p) => ({
-    id: p.id, nombre: p.nombre, precio: p.precio, oferta: b.ofertas?.[p.id], foto: foto(p), href: `${base}/producto/${p.id}/`,
+    id: p.id, nombre: p.nombre,
+    // oferta de la campaña (banners.js) o, si no hay, la de web/ofertas.js
+    ...(b.ofertas?.[p.id] ? { precio: p.antes ?? p.precio, oferta: b.ofertas[p.id] } : p.antes ? { precio: p.antes, oferta: p.precio } : { precio: p.precio }), foto: foto(p), href: `${base}/producto/${p.id}/`,
   }));
   // herramienta animada, solo visual (reemplaza a las 3 fotos)
   const heroe = b.heroe ? {
@@ -81,11 +84,11 @@ const combos = productos.filter((p) => p.cat === 'combos' && p.foto && !agotado(
       {combos.map((p) => (
         <li class="card">
           <a class="card__open" href={`${base}/producto/${p.id}/`}>
-            <span class="card__media"><span class="card__pic"><img src={foto(p)} alt={p.nombre} width="600" height="600" loading="lazy" decoding="async" /></span><span class="badge badge--accent">Combo</span></span>
+            <span class="card__media"><span class="card__pic"><img src={foto(p)} alt={p.nombre} width="600" height="600" loading="lazy" decoding="async" /></span><span class="badge badge--accent">Combo</span>{p.antes && <span class="badge badge--oferta">Oferta</span>}</span>
             <span class="card__body"><span class="card__cat">{p.potencia ?? 'Combo'}</span><span class="card__name">{p.nombre}</span></span>
           </a>
           <div class="card__foot">
-            <span class="card__price num">{soles(p.precio)}</span>
+            <Precio p={p} />
             <button type="button" class="add" data-add={p.id} aria-label={`Agregar ${p.nombre} al pedido`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span></button>
           </div>
         </li>
@@ -152,7 +155,7 @@ const combos = productos.filter((p) => p.cat === 'combos' && p.foto && !agotado(
                 <span class="card__media"><span class="card__pic"><img src={foto(p)} alt={p.nombre} width="600" height="600" loading="lazy" decoding="async" /></span></span>
                 <span class="card__body"><span class="card__name">{p.nombre}</span></span>
               </a>
-              <div class="card__foot"><span class="card__price num">{soles(p.precio)}</span></div>
+              <div class="card__foot"><Precio p={p} /></div>
             </li>
           ))}
         </ul>

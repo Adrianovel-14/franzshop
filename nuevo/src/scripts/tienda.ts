@@ -1,7 +1,7 @@
 /* Franzshopp (tienda nueva): buscador, catálogo con filtros, pedido por WhatsApp. */
 import { indexar, buscar, parecidos } from '../lib/buscar';
 
-type P = { id: string; n: string; c: string; p: number; f: string; k: string; a?: number };
+type P = { id: string; n: string; c: string; p: number; o?: number; f: string; k: string; a?: number };
 type C = { id: string; n: string; s: string; t: number };
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T | null;
@@ -130,12 +130,19 @@ export function iniciarTienda() {
     if (p.a) media.append(el('span', 'badge badge--agotado', 'Sin stock'));
     else if (p.c === 'cabezales') media.append(el('span', 'badge', 'Sin batería'));
     else if (p.c === 'combos') media.append(el('span', 'badge badge--accent', 'Combo'));
+    // en oferta (web/ofertas.js): etiqueta y precio normal tachado
+    if (p.o && !p.a) media.append(el('span', 'badge badge--oferta', 'Oferta'));
     a.append(media);
     const body = el('span', 'card__body');
     body.append(el('span', 'card__cat', cats[p.c]?.s || ''), el('span', 'card__name', p.n));
     a.append(body);
     const foot = el('div', 'card__foot');
-    foot.append(el('span', 'card__price num', soles(p.p)));
+    if (p.o) {
+      const pr = el('span', 'card__price card__price--oferta num');
+      const s = el('s', 'antes'); s.append(el('span', 'visually-hidden', 'Antes '), soles(p.o));
+      const ahora = el('span'); ahora.append(el('span', 'visually-hidden', 'Ahora '), soles(p.p));
+      pr.append(s, ahora); foot.append(pr);
+    } else foot.append(el('span', 'card__price num', soles(p.p)));
     if (p.a) {
       const w = el('a', 'add add--avisame'); w.href = avisame(p); w.target = '_blank'; w.rel = 'noopener';
       w.setAttribute('aria-label', 'Sin stock. Pedir aviso por WhatsApp cuando llegue ' + p.n);

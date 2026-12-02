@@ -3,6 +3,7 @@
 // Sirve para Google (cada categoría tiene su dirección, título y texto) y para compartir el link.
 // Los textos y títulos están en src/lib/seo.ts.
 import Base from '../../layouts/Base.astro';
+import Precio from '../../components/Precio.astro';
 import { productos, categorias, catPorId, foto, soles, base, agotado, avisameTexto, waLink, negocio, portada } from '../../lib/datos';
 import { textoCategoria, tituloCategoria, descripcionCategoria, schemaCategoria } from '../../lib/seo';
 
@@ -38,11 +39,12 @@ const img = portada(id);
               <span class="card__media">
                 <span class="card__pic">{x.foto ? <img src={foto(x)} alt={x.nombre} width="600" height="600" loading="lazy" decoding="async" /> : <span class="nopic">{x.nombre}</span>}</span>
                 {sin ? <span class="badge badge--agotado">Sin stock</span> : id === 'cabezales' ? <span class="badge">Sin batería</span> : id === 'combos' ? <span class="badge badge--accent">Combo</span> : null}
+                {!sin && x.antes && <span class="badge badge--oferta">Oferta</span>}
               </span>
               <span class="card__body"><span class="card__cat">{cat?.corto}</span><span class="card__name">{x.nombre}</span></span>
             </a>
             <div class="card__foot">
-              <span class="card__price num">{soles(x.precio)}</span>
+              <Precio p={x} />
               {sin
                 ? <a class="add add--avisame" href={waLink(avisameTexto(x))} target="_blank" rel="noopener" aria-label={`Sin stock. Pedir aviso por WhatsApp cuando llegue ${x.nombre}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span>Avísame</span></a>
                 : <button type="button" class="add" data-add={x.id} aria-label={`Agregar ${x.nombre} al pedido`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span></button>}
