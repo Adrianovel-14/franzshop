@@ -13,4 +13,6 @@
 */
 window.FS_AGOTADOS = [
   // 'llave-ratchet-1-2',
+  'combo-mecanico-4-en-1-20v',
+  'combo-corta-perfora-y-atornilla-5-en-1-20v',
 ];
