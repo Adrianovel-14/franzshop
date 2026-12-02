@@ -287,8 +287,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .badge { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 99px; font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; background: rgb(255 255 255 / .9); border: 1px solid var(--line-2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .badge--accent { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 /* Sin stock: foto en gris, etiqueta oscura y botón "Avísame" */
-.badge--oferta { left: auto; right: 10px; background: var(--hot); color: #fff; border-color: transparent; }
-.card__price--oferta { display: flex; flex-direction: column; line-height: 1.15; color: var(--hot); font-weight: 600; }
+.badge--oferta { left: auto; right: 10px; background: var(--accent-2); color: #fff; border-color: transparent; }
+.card__price--oferta { display: flex; flex-direction: column; line-height: 1.15; color: var(--accent-2); font-weight: 600; }
 .antes { color: var(--muted); font-size: 12px; font-weight: 400; text-decoration-thickness: 1px; }
 .card--agotado .card__price--oferta { color: var(--muted); }
 .badge--agotado { background: var(--ink); color: #fff; border-color: transparent; }
@@ -426,9 +426,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .pd__info { display: grid; gap: 16px; align-content: start; }
 .pd__name { font-size: clamp(28px, 5vw, 48px); letter-spacing: -.04em; }
 .pd__price { font-size: 34px; font-weight: 500; color: var(--accent-2); }
-.pd__price:has(.antes) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--hot); }
+.pd__price:has(.antes) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--accent-2); }
 .pd__price .antes { font-size: 20px; }
-.pd__oferta { flex-basis: 100%; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--hot); }
+.pd__oferta { flex-basis: 100%; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--accent-2); }
 .pd__buy { display: flex; gap: 10px; }
 .pd__buy .btn { flex: 1; min-width: 0; white-space: normal; text-align: center; line-height: 1.2; }
 @media (max-width: 22.5rem) { .pd__buy .btn { padding-inline: 14px; } }
