@@ -53,4 +53,6 @@ window.FS_OFERTAS = {
   'cabezal-amoladora-1200-20v': 145,
   'llave-de-impacto-500nm-20v': 345,
   'combo-corta-perfora-y-ajusta-4-en-1-20v': 665,
+  // 2026-12-03: revisión completa del catálogo de WhatsApp (187 productos)
+  'combo-nivel-laser-pistola-de-pintar-lijadora-20v': 655,
 };
