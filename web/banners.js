@@ -30,7 +30,7 @@ window.FS_BANNERS = [
     titulo: 'Regala herramientas esta Navidad',
     texto: 'Combos con baterías, cargador y maletín, listos para regalar.',
     boton: { texto: 'Ver combos para regalar', ir: 'cat:combos' },
-    productos: ['combo-carpintero-pro-4-en-1-20v', 'combo-constructor-5-en-1-20v', 'combo-corta-perfora-y-ajusta-4-en-1-20v'],
+    productos: ['combo-carpintero-pro-4-en-1-20v', 'combo-rompe-perfora-y-corta-3-en-1-pro-20v', 'combo-sopladora-aspiradora-20v'],
     ofertas: {},
     hasta: '2026-12-31',
   },
