@@ -20,7 +20,6 @@ window.FS_OFERTAS = {
   'cabezal-taladro-percutor-96nm-20v': 150,
   'taladro-percutor-66nm-20v': 210,
   'nivel-laser-12-lineas-20v': 535,
-  'amoladora-1200-20v': 370,
   'cargador-105w-4a-20v': 49,
   'cabezal-lijadora-rotoorbital-20v': 125,
   'pulidora-20v': 335,
@@ -35,7 +34,6 @@ window.FS_OFERTAS = {
   'combo-llave-de-impacto-405nm-taladro-percutor-66nm-20v': 385,
   'combo-corta-perfora-y-ajusta-pro-3-en-1-20v': 495,
   'llave-de-impacto-405nm-20v': 240,
-  'cabezal-llave-de-impacto-500nm-20v': 155,
   'lijadora-rotoorbital-20v': 190,
   'llave-de-impacto-550nm-20v': 365,
   'amoladora-1000-20v': 310,
@@ -50,9 +48,10 @@ window.FS_OFERTAS = {
   'cabezal-llave-de-impacto-angular-80nm-20v': 175,
   'taladro-percutor-86nm-20v': 250,
   'taladro-percutor-96nm-con-mango-20v': 365,
-  'cabezal-amoladora-1200-20v': 145,
-  'llave-de-impacto-500nm-20v': 345,
   'combo-corta-perfora-y-ajusta-4-en-1-20v': 665,
   // 2026-12-03: revisión completa del catálogo de WhatsApp (187 productos)
   'combo-nivel-laser-pistola-de-pintar-lijadora-20v': 655,
+  // 2026-12-09: precios del catálogo de WhatsApp revisado en vivo.
+  'set-de-dados-de-alto-impacto-10-piezas': 39,
+  'combo-atornillador-de-impacto-285nm-taladro-percutor-96nm-20v': 455,
 };

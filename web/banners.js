@@ -30,7 +30,7 @@ window.FS_BANNERS = [
     titulo: 'Regala herramientas esta Navidad',
     texto: 'Combos con baterías, cargador y maletín, listos para regalar.',
     boton: { texto: 'Ver combos para regalar', ir: 'cat:combos' },
-    productos: ['combo-carpintero-pro-4-en-1-20v', 'combo-mecanico-4-en-1-20v', 'combo-corta-perfora-y-atornilla-5-en-1-20v'],
+    productos: ['combo-carpintero-pro-4-en-1-20v', 'combo-constructor-5-en-1-20v', 'combo-corta-perfora-y-ajusta-4-en-1-20v'],
     ofertas: {},
     hasta: '2026-12-31',
   },
@@ -54,7 +54,7 @@ window.FS_BANNERS = [
     texto: 'Cabezales sin batería desde {desde}. Funcionan con toda la línea 20V.',
     desde: 'cabezales',
     boton: { texto: 'Ver cabezales', ir: 'cat:cabezales' },
-    productos: ['cabezal-sierra-ingleteadora-20v', 'cabezal-llave-de-impacto-1750nm-20v', 'cabezal-motosierra-12-20v'],
+    productos: ['cabezal-sierra-ingleteadora-20v', 'cabezal-mezcladora-20v', 'cabezal-motosierra-12-20v'],
   },
   {
     tema: 'claro',
