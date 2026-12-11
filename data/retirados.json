@@ -194,6 +194,20 @@
    "original": "LLAVE DE IMPACTO 500NM 20V TOTAL",
    "retirado": "2026-12-09",
    "precioOferta": 345
+  },
+  {
+   "id": "llave-de-impacto-1350nm-20v",
+   "nombre": "Llave de impacto 1350Nm 20V",
+   "marca": "Total",
+   "cat": "inalambricas",
+   "precio": 555,
+   "potencia": "20V",
+   "incluye": "2 baterias 20V 5mha, cargador 4A, 3 dados impacto 27, 30, 32 mm, maletín doble lona, manual",
+   "uso": "ajuste y desajuste de pernos o tuercas grandes en vehículos y estructuras metálicas grandes",
+   "texto": "Potencia: 20V Incluye: 2 baterias 20V 5mha, cargador 4A, 3 dados impacto 27, 30, 32 mm, maletín doble lona, manual Utilidad para ajuste y desajuste de pernos o tuercas grandes en vehículos y estructuras metálicas grandes",
+   "foto": "fotos/llave-de-impacto-1350nm-20v.webp",
+   "original": "LLAVE DE IMPACTO 1350NM 20V TOTAL",
+   "retirado": "2026-12-11"
   }
  ]
 }
