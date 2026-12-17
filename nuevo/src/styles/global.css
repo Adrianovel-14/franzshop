@@ -194,6 +194,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .slide__stat { display: flex; align-items: baseline; gap: 10px; color: var(--slide-muted); font-size: 15px; }
 .slide__stat strong { font-size: 32px; font-weight: 500; color: var(--slide-ink); }
 .slide__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+/* botón de TikTok en el carrusel: transparente con borde, para no competir con el botón principal */
+.slide__social { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .38); color: var(--slide-ink, #fff); gap: 8px; padding-inline: 18px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.slide__social svg { width: 18px; height: 18px; fill: currentColor; }
+.slide__social-n { font-weight: 500; opacity: .8; margin-left: 2px; }
+.slide--claro .slide__social { background: #fff; border-color: var(--line-2); }
+@media (hover: hover) { .slide__social:hover { background: rgb(255 255 255 / .22); } .slide--claro .slide__social:hover { border-color: var(--ink); } }
 
 .slide__stage { position: relative; height: 100%; min-height: 380px; }
 .slide__card { position: absolute; display: block; aspect-ratio: 1; border-radius: var(--r); text-decoration: none; -webkit-user-drag: none; }
@@ -398,6 +404,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .crumbs { display: flex; align-items: center; gap: 8px; padding-top: 16px; font-size: 14px; color: var(--muted); }
 .crumbs a { text-decoration: none; padding-block: 12px; }
 @media (hover: hover) { .crumbs a:hover { color: var(--ink); } }
+/* nombres largos de producto en la ruta: se cortan con "…" en vez de salirse de la pantalla */
+.crumbs { min-width: 0; }
+.crumbs > * { flex: none; }
+.crumbs > a[data-desde] { flex-shrink: 1; }
+.crumbs > span:last-child { flex-shrink: .15; }
+.crumbs > a[data-desde], .crumbs > span:last-child { flex-grow: 0; flex-basis: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .pd__pic { position: relative; border-radius: var(--r-lg); }
 .pd__img { position: relative; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-2); background: var(--surface-2); transition: transform .4s var(--ease); }
@@ -488,7 +500,57 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .footer__base { display: flex; justify-content: space-between; padding-block: 20px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .footer__base a { color: inherit; text-underline-offset: 3px; }
 @media (hover: hover) { .footer__base a:hover { color: var(--ink); } }
-@media (min-width: 56rem) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 56rem) { .footer__grid { grid-template-columns: 1.3fr 1fr .9fr 1fr; } }
+/* espacio abajo para que el botón flotante de WhatsApp no tape el texto */
+.footer__base { flex-wrap: wrap; gap: 4px 16px; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+.footer__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
+.social__n { color: var(--muted); font-weight: 500; }
+/* Libro de Reclamaciones: enlace con su ícono, bien visible (lo pide INDECOPI) */
+.libro-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--surface); text-decoration: none; font-size: 15px; font-weight: 600; }
+.libro-link svg { width: 24px; height: 24px; fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linejoin: round; }
+@media (hover: hover) { .libro-link:hover { border-color: var(--ink); } }
+
+/* ---------- botón flotante de WhatsApp ---------- */
+.wa-float { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 18px -6px rgb(0 0 0 / .28), inset 0 0 0 1px rgb(255 255 255 / .28); transition: transform .2s var(--ease), box-shadow .2s; }
+/* ícono de líneas finas: globo con borde delgado + teléfono relleno (se ve nítido, no grueso) */
+.wa-float svg { width: 26px; height: 26px; shape-rendering: geometricPrecision; }
+.wa-float__globo { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.wa-float__fono { fill: currentColor; stroke: none; } /* sin el borde que todos los íconos traen por defecto: eso lo engrosaba */
+.wa-float:active { transform: scale(.94); }
+@media (hover: hover) { .wa-float:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgb(0 0 0 / .32), inset 0 0 0 1px rgb(255 255 255 / .28); } }
+@media (min-width: 48rem) { .wa-float { right: 24px; bottom: 24px; width: 54px; height: 54px; } .wa-float svg { width: 28px; height: 28px; } }
+/* el aviso de "Agregado" sale encima del botón, no detrás */
+.toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* ---------- confianza en la ficha de producto ---------- */
+.confianza { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.confianza li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.confianza strong { color: var(--ink); font-weight: 600; }
+.confianza svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.confianza a { color: inherit; text-underline-offset: 3px; }
+
+/* ---------- páginas de ayuda (envíos, privacidad, libro) ---------- */
+.ayuda { padding-top: clamp(24px, 5vw, 48px); max-width: 52rem; }
+.ayuda h1 { font-size: clamp(30px, 6vw, 48px); letter-spacing: -.04em; margin: 8px 0 12px; }
+.ayuda__intro { color: var(--muted); font-size: 17px; max-width: 40rem; }
+.ayuda__nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ayuda__nav a { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; font-size: 14px; font-weight: 600; background: var(--surface); }
+.ayuda__bloque { margin-top: clamp(32px, 6vw, 56px); padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); scroll-margin-top: calc(var(--sticky-top) + 16px); }
+.ayuda__bloque h2 { font-size: clamp(22px, 4vw, 30px); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.ayuda__bloque h2 svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ayuda__bloque h3 { font-size: 17px; margin: 20px 0 6px; }
+.ayuda__bloque p, .ayuda__bloque li { color: var(--muted); line-height: 1.6; }
+.ayuda__bloque strong { color: var(--ink); }
+.ayuda__lista { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; margin: 8px 0; }
+.ayuda__lista li::marker { color: var(--accent-2); }
+ol.ayuda__lista { list-style: decimal; }
+.ayuda__bloque p + p { margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chips li { padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-weight: 600; font-size: 14px; color: var(--ink); }
+@media (min-width: 48rem) { .ayuda__bloque { padding: 32px; } }
+.ayuda__acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.ayuda__fecha { margin-top: 24px; font-size: 14px; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

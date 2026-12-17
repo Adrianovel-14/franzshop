@@ -71,6 +71,23 @@ export const negocio = {
   //   = espacio que no se corta (para que "p. m." no quede partido en dos líneas)
   horario: 'lunes a sábado, 8:30 a. m. a 10:30 p. m.',
   recojo: 'Recojo en almacén en Arequipa, coordinando por WhatsApp',
+  // Datos legales: salen en el pie, en el Libro de Reclamaciones y en el aviso de privacidad
+  // RUC 10 = persona natural: la razón social legal es el nombre del dueño; FranzShopp es el nombre comercial
+  razonSocial: 'Franz Brandon Patrick Ponce Boza',
+  nombreComercial: 'FranzShopp',
+  ruc: '10731008812',
+  // Domicilio fiscal: sale en la hoja de reclamación y en el aviso de privacidad
+  domicilio: 'Calle Lima 109 A, Urb. Vallecito, Arequipa, Perú',
+  // Correo para reclamos: la hoja de reclamación también se envía aquí (con copia al cliente)
+  correo: 'franzshoppe@hotmail.com',
+  garantia: '1 año de garantía del fabricante',
+  // Redes sociales
+  tiktok: 'https://www.tiktok.com/@franzshopp',
+  tiktokUsuario: '@franzshopp',
+  tiktokSeguidores: '67 mil',
+  // Envíos y pagos (página /envios-pagos-garantia/)
+  agencia: 'Shalom',
+  pagos: ['Yape', 'Plin', 'Transferencia bancaria', 'Tarjeta de crédito o débito'],
 };
 
 export const soles = (n: number) =>

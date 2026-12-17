@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Carrusel, { type Slide } from '../components/Carrusel';
 import IconoCategoria from '../components/IconoCategoria.astro';
 import Precio from '../components/Precio.astro';
-import { banners, categorias, productos, porId, foto, soles, minimoDe, base, whatsapp, agotado } from '../lib/datos';
+import { banners, categorias, productos, porId, foto, soles, minimoDe, base, whatsapp, agotado, negocio } from '../lib/datos';
 import { schemaInicio } from '../lib/seo';
 
 const hoy = new Date().toISOString().slice(0, 10);
@@ -41,7 +41,7 @@ const combos = productos.filter((p) => p.cat === 'combos' && p.foto && !agotado(
   <h1 class="visually-hidden">Franzshopp, herramientas Total en Arequipa con envío a todo el Perú</h1>
 
   <div class="wrap">
-    <Carrusel client:load slides={slides} />
+    <Carrusel client:load slides={slides} tiktok={{ href: negocio.tiktok, seguidores: negocio.tiktokSeguidores }} />
   </div>
 
   <section class="wrap sec sec--cats" aria-labelledby="cats-h">
@@ -181,8 +181,9 @@ const combos = productos.filter((p) => p.cat === 'combos' && p.foto && !agotado(
         <ol class="how__steps">
           <li><span class="num">01</span>Agrega las herramientas que necesitas.</li>
           <li><span class="num">02</span>Abre tu pedido y revisa el mensaje con el total.</li>
-          <li><span class="num">03</span>Envíalo: te confirmamos stock y coordinamos el envío o el recojo en almacén.</li>
+          <li><span class="num">03</span>Envíalo: te confirmamos stock y coordinamos el envío por {negocio.agencia} o el recojo en almacén.</li>
         </ol>
+        <a class="sec-head__link" href={`${base}/envios-pagos-garantia/`}>Envíos, pagos y garantía →</a>
       </div>
       <div class="phone">
         <p class="phone__to"><span class="phone__av" aria-hidden="true">F</span>Franzshopp</p>

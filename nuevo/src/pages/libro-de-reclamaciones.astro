@@ -1,0 +1,221 @@
+---
+// Libro de Reclamaciones virtual (obligatorio en Perú, Código de Protección y Defensa del Consumidor, INDECOPI).
+// Cómo funciona: el cliente llena el formulario → se arma la "hoja de reclamación" con número, fecha y datos
+// → la guarda o imprime (su copia) y la envía a la tienda por WhatsApp. No se guarda nada en servidores.
+// También se puede enviar por correo a negocio.correo, con copia al correo del cliente (se abre su app de correo).
+import Base from '../layouts/Base.astro';
+import { base, negocio, whatsapp } from '../lib/datos';
+---
+<Base title="Libro de Reclamaciones | Franzshopp" description={`Libro de Reclamaciones virtual de ${negocio.razonSocial} (RUC ${negocio.ruc}). Registra tu reclamo o queja y te respondemos en un plazo máximo de 15 días hábiles.`}>
+  <nav class="wrap crumbs" aria-label="Ruta">
+    <a href={`${base}/`}>Inicio</a><span aria-hidden="true">/</span><span>Libro de Reclamaciones</span>
+  </nav>
+
+  <section class="wrap ayuda libro" data-libro data-wa={whatsapp} data-razon={`${negocio.razonSocial} (${negocio.nombreComercial})`} data-ruc={negocio.ruc} data-domicilio={negocio.domicilio} data-correo={negocio.correo}>
+    <p class="eyebrow">Ayuda</p>
+    <h1 class="libro__titulo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v13c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-13c-4 0-6.3.7-8 2zM12 6.5v13"/></svg>
+      Libro de Reclamaciones
+    </h1>
+    <p class="ayuda__intro">Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones a tu disposición.</p>
+
+    <div class="ayuda__bloque libro__prov">
+      <dl>
+        <div><dt>Razón social</dt><dd>{negocio.razonSocial}</dd></div>
+        <div><dt>Nombre comercial</dt><dd>{negocio.nombreComercial}</dd></div>
+        <div><dt>RUC</dt><dd class="num">{negocio.ruc}</dd></div>
+        <div><dt>Domicilio</dt><dd>{negocio.domicilio}</dd></div>
+        <div><dt>Correo</dt><dd><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></dd></div>
+        <div><dt>Web</dt><dd>franzshopp.com</dd></div>
+      </dl>
+    </div>
+
+    <form class="ayuda__bloque libro__form" data-libro-form novalidate>
+      <fieldset>
+        <legend>1. Tus datos</legend>
+        <div class="campos">
+          <label class="campo campo--ancho"><span>Nombres y apellidos *</span><input name="nombre" required autocomplete="name" /></label>
+          <label class="campo"><span>Tipo de documento *</span>
+            <select name="tipoDoc" required><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select>
+          </label>
+          <label class="campo"><span>Número de documento *</span><input name="doc" required inputmode="numeric" /></label>
+          <label class="campo"><span>Celular *</span><input name="telefono" required type="tel" inputmode="tel" autocomplete="tel" /></label>
+          <label class="campo"><span>Correo electrónico *</span><input name="correo" required type="email" autocomplete="email" /></label>
+          <label class="campo campo--ancho"><span>Domicilio *</span><input name="domicilio" required autocomplete="street-address" placeholder="Dirección, distrito, provincia y departamento" /></label>
+          <label class="check campo--ancho"><input type="checkbox" name="menor" data-menor /> <span>Soy menor de edad</span></label>
+          <label class="campo campo--ancho" data-padre hidden><span>Nombre del padre, madre o apoderado *</span><input name="padre" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Producto o servicio</legend>
+        <div class="campos">
+          <div class="radios campo--ancho" role="radiogroup" aria-label="Tipo de bien">
+            <label class="check"><input type="radio" name="bien" value="Producto" checked /> <span>Producto</span></label>
+            <label class="check"><input type="radio" name="bien" value="Servicio" /> <span>Servicio</span></label>
+          </div>
+          <label class="campo"><span>Monto reclamado (S/)</span><input name="monto" inputmode="decimal" placeholder="Ej. 395" /></label>
+          <label class="campo"><span>Fecha de compra</span><input name="fechaCompra" type="date" /></label>
+          <label class="campo campo--ancho"><span>Descripción del producto o servicio *</span><input name="descripcion" required placeholder="Ej. Combo llave de impacto + taladro 20V" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Detalle</legend>
+        <div class="campos">
+          <div class="radios campo--ancho" role="radiogroup" aria-label="Tipo">
+            <label class="check"><input type="radio" name="tipo" value="Reclamo" checked /> <span><strong>Reclamo:</strong> disconformidad con el producto o servicio.</span></label>
+            <label class="check"><input type="radio" name="tipo" value="Queja" /> <span><strong>Queja:</strong> disconformidad con la atención (no con el producto).</span></label>
+          </div>
+          <label class="campo campo--ancho"><span>Cuéntanos qué pasó *</span><textarea name="detalle" required rows="5"></textarea></label>
+          <label class="campo campo--ancho"><span>¿Qué solución pides? *</span><textarea name="pedido" required rows="3"></textarea></label>
+          <label class="check campo--ancho"><input type="checkbox" name="acepto" required /> <span>Declaro que los datos son verdaderos y acepto el <a href={`${base}/privacidad/`} target="_blank">aviso de privacidad</a>. *</span></label>
+        </div>
+      </fieldset>
+
+      <p class="libro__error" data-libro-error role="alert" hidden>Completa los campos marcados con *.</p>
+      <button class="btn btn--accent btn--full" type="submit">Generar hoja de reclamación</button>
+    </form>
+
+    <!-- Hoja de reclamación: aparece al enviar el formulario; es la copia del cliente -->
+    <article class="ayuda__bloque hoja" data-hoja hidden tabindex="-1" aria-labelledby="hoja-h">
+      <h2 id="hoja-h">Hoja de reclamación <span class="num" data-hoja-n></span></h2>
+      <p class="hoja__fecha" data-hoja-fecha></p>
+      <dl class="hoja__datos" data-hoja-datos></dl>
+      <div class="hoja__pasos">
+        <p><strong>Falta un paso:</strong> envíanos tu hoja por WhatsApp o por correo para que la recibamos. Al enviarla por correo, te llega una copia a tu correo. También puedes guardarla (en el celular: "Guardar o imprimir" → "Guardar como PDF").</p>
+        <div class="ayuda__acciones">
+          <a class="btn btn--accent" data-hoja-wa href="#" target="_blank" rel="noopener">Enviar a Franzshopp por WhatsApp</a>
+          <a class="btn btn--line" data-hoja-mail href="#">Enviar por correo (con copia para ti)</a>
+          <button class="btn btn--line" type="button" data-hoja-print>Guardar o imprimir copia</button>
+        </div>
+      </div>
+      <p class="hoja__nota">Te responderemos en un plazo máximo de <strong>15 días hábiles</strong>.</p>
+    </article>
+
+    <div class="libro__legal">
+      <p><strong>Reclamo:</strong> disconformidad relacionada a los productos o servicios. <strong>Queja:</strong> disconformidad no relacionada a los productos o servicios, o malestar o descontento respecto a la atención al público.</p>
+      <p>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+      <p>El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles improrrogables.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-libro]')!;
+  const form = raiz.querySelector<HTMLFormElement>('[data-libro-form]')!;
+  const hoja = raiz.querySelector<HTMLElement>('[data-hoja]')!;
+  const error = raiz.querySelector<HTMLElement>('[data-libro-error]')!;
+  const padre = raiz.querySelector<HTMLElement>('[data-padre]')!;
+  const { wa, razon, ruc, domicilio, correo } = raiz.dataset;
+
+  // "Soy menor de edad" → pide el nombre del padre, madre o apoderado
+  raiz.querySelector<HTMLInputElement>('[data-menor]')!.addEventListener('change', (e) => {
+    const on = (e.target as HTMLInputElement).checked;
+    padre.hidden = !on;
+    padre.querySelector('input')!.required = on;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      error.hidden = false;
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+      return;
+    }
+    error.hidden = true;
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const ahora = new Date();
+    const dos = (n: number) => String(n).padStart(2, '0');
+    // número de hoja: año + fecha y hora exactas (no se repite)
+    const numero = `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}${dos(ahora.getDate())}-${dos(ahora.getHours())}${dos(ahora.getMinutes())}${dos(ahora.getSeconds())}`;
+    const fecha = ahora.toLocaleString('es-PE', { dateStyle: 'long', timeStyle: 'short' });
+
+    const filas: [string, string][] = [
+      ['Proveedor', `${razon} · RUC ${ruc} · ${domicilio}`],
+      ['Consumidor', d.nombre],
+      ['Documento', `${d.tipoDoc} ${d.doc}`],
+      ['Celular', d.telefono],
+      ['Correo', d.correo],
+      ['Domicilio', d.domicilio],
+      ...(d.menor ? [['Padre, madre o apoderado', d.padre] as [string, string]] : []),
+      ['Bien contratado', d.bien],
+      ['Descripción', d.descripcion],
+      ...(d.monto ? [['Monto reclamado', `S/ ${d.monto}`] as [string, string]] : []),
+      ...(d.fechaCompra ? [['Fecha de compra', d.fechaCompra.split('-').reverse().join('/')] as [string, string]] : []),
+      ['Tipo', d.tipo],
+      ['Detalle', d.detalle],
+      ['Pedido del consumidor', d.pedido],
+    ];
+
+    // la hoja en pantalla (textContent: lo que escribe el cliente nunca se interpreta como código)
+    hoja.querySelector('[data-hoja-n]')!.textContent = `N.° ${numero}`;
+    hoja.querySelector('[data-hoja-fecha]')!.textContent = `Fecha: ${fecha}`;
+    const dl = hoja.querySelector('[data-hoja-datos]')!;
+    dl.replaceChildren(...filas.map(([k, v]) => {
+      const div = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      div.append(dt, dd);
+      return div;
+    }));
+
+    // el mismo contenido como mensaje de WhatsApp para la tienda
+    const texto = [`*LIBRO DE RECLAMACIONES · Hoja N.° ${numero}*`, `Fecha: ${fecha}`, '', ...filas.map(([k, v]) => `*${k}:* ${v}`)].join('\n');
+    hoja.querySelector<HTMLAnchorElement>('[data-hoja-wa]')!.href = `https://wa.me/${wa}?text=${encodeURIComponent(texto)}`;
+    // por correo: a la tienda, con copia (cc) al cliente; sin los asteriscos de WhatsApp
+    const asunto = `Libro de Reclamaciones - Hoja N.° ${numero} - ${d.tipo}`;
+    hoja.querySelector<HTMLAnchorElement>('[data-hoja-mail]')!.href =
+      `mailto:${correo}?cc=${encodeURIComponent(d.correo)}&subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto.replace(/\*/g, ''))}`;
+
+    form.hidden = true;
+    hoja.hidden = false;
+    hoja.focus();
+    hoja.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  raiz.querySelector('[data-hoja-print]')!.addEventListener('click', () => print());
+</script>
+
+<style>
+  .libro__titulo { display: flex; align-items: center; gap: 14px; }
+  .libro__titulo svg { width: 44px; height: 44px; flex: none; fill: none; stroke: var(--accent-2); stroke-width: 1.5; stroke-linejoin: round; }
+  .libro__prov dl, .hoja__datos { display: grid; gap: 0; margin: 0; }
+  /* las filas de la hoja las crea el código al momento: necesitan :global para recibir el estilo */
+  .libro__prov dl div, .hoja__datos :global(div) { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .libro__prov dl div:last-child { border-bottom: 0; }
+  .libro__prov dt, .hoja__datos :global(dt) { font: 500 12px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .libro__prov dd, .hoja__datos :global(dd) { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  /* "hidden" tiene que ganarle a display: grid (campo del apoderado, formulario ya enviado) */
+  .libro [hidden] { display: none !important; }
+  .libro__form { display: grid; gap: 28px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 700; font-size: 18px; margin-bottom: 14px; padding: 0; }
+  .campos { display: grid; gap: 14px; }
+  .campo { display: grid; gap: 6px; }
+  .campo > span { font-size: 14px; font-weight: 600; }
+  .campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--surface); font: inherit; font-size: 16px; color: var(--ink); }
+  .campo textarea { resize: vertical; min-height: 96px; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .radios { display: grid; gap: 8px; }
+  .check { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; cursor: pointer; padding-block: 4px; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--accent-2); }
+  .libro__error { color: var(--hot); font-weight: 600; }
+  .hoja h2 { display: block; }
+  .hoja h2 .num { display: block; font-size: .8em; color: var(--accent-2); margin-top: 4px; }
+  .hoja:focus { outline: none; }
+  .hoja__fecha { margin-bottom: 8px; }
+  .hoja__pasos { margin-top: 20px; padding: 16px; border-radius: var(--r); background: var(--surface-2); }
+  .hoja__nota { margin-top: 16px; }
+  .libro__legal { margin-top: 28px; display: grid; gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  @media (min-width: 48rem) {
+    .campos { grid-template-columns: 1fr 1fr; }
+    .campo--ancho { grid-column: 1 / -1; }
+  }
+  /* al imprimir o guardar como PDF: solo la hoja */
+  @media print {
+    :global(.header), :global(.footer), :global(.wa-float), :global(.crumbs), :global(.skip), .libro__form, .hoja__pasos, .ayuda__intro, .eyebrow { display: none !important; }
+    :global(body) { background: #fff; }
+    .ayuda__bloque { border: 0; padding: 0; }
+  }
+</style>

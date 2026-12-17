@@ -355,7 +355,8 @@ export function iniciarTienda() {
     const w = tg.closest<HTMLAnchorElement>('a[href*="wa.me"]');
     if (w) {
       const txt = new URL(w.href).searchParams.get('text') || '';
-      if (w.matches('[data-wa]')) medir('pedido-whatsapp', { total: total(), productos: lines().length });
+      // con productos en el carrito es un pedido; con el carrito vacío solo es una pregunta (botón flotante, portada)
+      if (w.matches('[data-wa]') && lines().length) medir('pedido-whatsapp', { total: total(), productos: lines().length });
       else if (txt.includes('me avisan cuando tengan stock')) medir('avisame', { producto: txt.split('stock de: ')[1]?.split('?')[0] || '' });
       else medir('preguntar-whatsapp', { pagina: location.pathname });
     }

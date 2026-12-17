@@ -103,6 +103,9 @@ const tienda = {
   telephone: '+' + whatsapp,
   address: { '@type': 'PostalAddress', addressLocality: negocio.ciudad, addressCountry: 'PE' },
   areaServed: { '@type': 'Country', name: 'Perú' },
+  // RUC y redes: le confirman a Google que la tienda y el TikTok son del mismo negocio
+  taxID: negocio.ruc,
+  sameAs: [negocio.tiktok],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'ventas',
@@ -174,4 +177,6 @@ export function schemaCategoria(id: string) {
 }
 
 // Para el mapa del sitio
-export const todasLasRutas = () => ['/', ...categorias.map((c) => rutaCategoria(c.id)), ...productos.map((p) => rutaProducto(p.id))];
+// páginas de ayuda (envíos, privacidad, libro de reclamaciones)
+export const rutasAyuda = ['/envios-pagos-garantia/', '/libro-de-reclamaciones/', '/privacidad/'];
+export const todasLasRutas = () => ['/', ...categorias.map((c) => rutaCategoria(c.id)), ...productos.map((p) => rutaProducto(p.id)), ...rutasAyuda];

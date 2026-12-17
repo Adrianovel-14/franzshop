@@ -29,7 +29,10 @@ const brillo: Record<string, [string, string]> = {
   noche: ['#7fe3ef', '#ffffff'], total: ['#ffffff', '#06363d'], navidad: ['#f3cf7a', '#fff6dc'], turquesa: ['#e8fbfd', '#ffffff'], claro: ['#0b7d8f', '#7fe3ef'],
 };
 
-export default function Carrusel({ slides }: { slides: Slide[] }) {
+// TikTok: botón al lado del principal en cada pantalla (ahí tienen más seguidores, da confianza)
+export type Red = { href: string; seguidores: string };
+
+export default function Carrusel({ slides, tiktok }: { slides: Slide[]; tiktok?: Red }) {
   const quieto = useReducedMotion();
   const pista = useRef<HTMLDivElement>(null);
   const [actual, setActual] = useState(0);
@@ -145,6 +148,13 @@ export default function Carrusel({ slides }: { slides: Slide[] }) {
                     data-wa={s.boton.wa ? '' : undefined}
                     draggable={false}
                   >{s.boton.texto}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+                  {tiktok && (
+                    <a className="btn slide__social" href={tiktok.href} target="_blank" rel="noopener" draggable={false}
+                      aria-label={`Ver Franzshopp en TikTok, ${tiktok.seguidores} seguidores`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" /></svg>
+                      <span>TikTok <span className="slide__social-n">{tiktok.seguidores}</span></span>
+                    </a>
+                  )}
                 </div>
               </div>
 

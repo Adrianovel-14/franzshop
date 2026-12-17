@@ -1,0 +1,49 @@
+---
+// Aviso de privacidad: qué datos usa la tienda y para qué (Ley 29733 de Protección de Datos Personales).
+// Hace falta antes de poner el píxel de Meta, porque ese sí usa cookies.
+import Base from '../layouts/Base.astro';
+import { base, negocio, waLink } from '../lib/datos';
+---
+<Base title="Aviso de privacidad | Franzshopp" description="Cómo Franzshopp usa tus datos: pedidos por WhatsApp, estadísticas sin cookies, publicidad en Facebook e Instagram y tus derechos.">
+  <nav class="wrap crumbs" aria-label="Ruta">
+    <a href={`${base}/`}>Inicio</a><span aria-hidden="true">/</span><span>Aviso de privacidad</span>
+  </nav>
+
+  <section class="wrap ayuda">
+    <p class="eyebrow">Ayuda</p>
+    <h1>Aviso de privacidad</h1>
+    <p class="ayuda__intro">En Franzshopp cuidamos tus datos. Aquí te contamos, en palabras simples, qué datos usamos, para qué y cómo puedes pedirnos que los cambiemos o borremos.</p>
+
+    <section class="ayuda__bloque" aria-labelledby="quien-h">
+      <h2 id="quien-h">Quién es responsable de tus datos</h2>
+      <p><strong>{negocio.razonSocial}</strong> (nombre comercial {negocio.nombreComercial}), RUC <strong>{negocio.ruc}</strong>, con domicilio en {negocio.domicilio}. Contacto: WhatsApp +51 955 769 076 o <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+    </section>
+
+    <section class="ayuda__bloque" aria-labelledby="que-h">
+      <h2 id="que-h">Qué datos usamos y para qué</h2>
+      <h3>Tu pedido</h3>
+      <p>Tu carrito se guarda <strong>solo en tu celular o computadora</strong>, no en nuestros servidores. Cuando envías el pedido, se abre WhatsApp con el mensaje y tú decides si lo mandas. Por el chat nos das los datos necesarios para el envío (nombre, DNI, ciudad y teléfono), y los usamos <strong>solo para atender y despachar tu pedido</strong>.</p>
+      <h3>Estadísticas de la tienda</h3>
+      <p>Usamos <strong>Umami</strong> para saber cuántas personas visitan la tienda y qué productos se buscan. <strong>No usa cookies</strong> ni guarda datos que te identifiquen.</p>
+      <h3>Publicidad en Facebook e Instagram</h3>
+      <p>Podemos usar el <strong>píxel de Meta</strong> (Facebook e Instagram) para saber si nuestros anuncios funcionan y mostrar nuestros productos a personas que podrían interesarse. El píxel usa <strong>cookies</strong> y le avisa a Meta acciones como ver un producto, agregarlo al pedido o enviarlo por WhatsApp. No le enviamos tu nombre, teléfono ni el contenido de tus mensajes. Puedes bloquear estas cookies desde la configuración de tu navegador o administrar tus anuncios en la configuración de Facebook e Instagram.</p>
+      <h3>Libro de Reclamaciones</h3>
+      <p>Si dejas un reclamo o queja, usamos tus datos <strong>solo para responderte</strong>, como lo exige la ley.</p>
+    </section>
+
+    <section class="ayuda__bloque" aria-labelledby="comp-h">
+      <h2 id="comp-h">Con quién compartimos tus datos</h2>
+      <p><strong>No vendemos ni alquilamos tus datos.</strong> Solo compartimos lo necesario con la agencia de envíos ({negocio.agencia}) para que tu pedido llegue, y con los servicios que usamos para la tienda (WhatsApp, Meta y Umami).</p>
+    </section>
+
+    <section class="ayuda__bloque" aria-labelledby="der-h">
+      <h2 id="der-h">Tus derechos</h2>
+      <p>Puedes pedirnos en cualquier momento <strong>ver, corregir o borrar tus datos</strong>, o que dejemos de usarlos (derechos de acceso, rectificación, cancelación y oposición, Ley 29733). Escríbenos por WhatsApp y lo atendemos.</p>
+      <div class="ayuda__acciones">
+        <a class="btn btn--accent" href={waLink('Hola Franzshopp, quiero hacer una consulta sobre mis datos personales.')}>Escribir por WhatsApp</a>
+      </div>
+    </section>
+
+    <p class="ayuda__fecha">Última actualización: diciembre de 2026.</p>
+  </section>
+</Base>
