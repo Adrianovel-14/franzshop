@@ -127,4 +127,8 @@ const parecidos = productos.filter((x) => x.cat === p.cat && x.id !== p.id && x.
       </ul>
     </section>
   )}
+  <!-- Píxel de Meta: "vio este producto" (sirve para saber qué producto del anuncio miran y para volver a mostrárselo) -->
+  <script is:inline define:vars={{ id: p.id, nombre: p.nombre, precio: p.precio }}>
+    try { window.fbq && fbq('track', 'ViewContent', { content_ids: [id], content_name: nombre, content_type: 'product', value: precio, currency: 'PEN' }); } catch (e) {}
+  </script>
 </Base>

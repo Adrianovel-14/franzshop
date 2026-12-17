@@ -15,6 +15,10 @@ const medir = (nombre: string, datos?: Record<string, string | number>) => {
   if ((window as any).umami || document.readyState === 'complete') enviar();
   else addEventListener('load', enviar, { once: true });
 };
+// Píxel de Meta: le avisa a Facebook/Instagram una acción (solo existe en franzshopp.com; si no, no pasa nada)
+const meta = (evento: string, datos?: Record<string, unknown>) => {
+  try { (window as any).fbq?.('track', evento, { currency: 'PEN', ...datos }); } catch {}
+};
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, txt?: string) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -83,6 +87,7 @@ export function iniciarTienda() {
     n = Math.max(1, Math.floor(n) || 1);
     cart[id] = Math.min((cart[id] || 0) + n, 999); save(); sync();
     medir('agregar', { producto: byId[id].n, cantidad: n });
+    meta('AddToCart', { content_ids: [id], content_name: byId[id].n, content_type: 'product', value: byId[id].p * n });
     toast(cart[id] > 1 ? `Agregado: ${byId[id].n} (ya tienes ${cart[id]} en tu pedido)` : 'Agregado: ' + byId[id].n);
     const b = $('[data-cart-open]')!; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   }
@@ -356,9 +361,13 @@ export function iniciarTienda() {
     if (w) {
       const txt = new URL(w.href).searchParams.get('text') || '';
       // con productos en el carrito es un pedido; con el carrito vacío solo es una pregunta (botón flotante, portada)
-      if (w.matches('[data-wa]') && lines().length) medir('pedido-whatsapp', { total: total(), productos: lines().length });
+      if (w.matches('[data-wa]') && lines().length) {
+        medir('pedido-whatsapp', { total: total(), productos: lines().length });
+        // el pedido por WhatsApp es el "checkout" de esta tienda: Meta lo usa para medir pedidos y su valor
+        meta('InitiateCheckout', { content_ids: lines().map((l) => l.p.id), content_type: 'product', value: total(), num_items: lines().reduce((s, l) => s + l.n, 0) });
+      }
       else if (txt.includes('me avisan cuando tengan stock')) medir('avisame', { producto: txt.split('stock de: ')[1]?.split('?')[0] || '' });
-      else medir('preguntar-whatsapp', { pagina: location.pathname });
+      else { medir('preguntar-whatsapp', { pagina: location.pathname }); meta('Contact'); }
     }
     const a = tg.closest<HTMLElement>('[data-add]');
     if (a) {

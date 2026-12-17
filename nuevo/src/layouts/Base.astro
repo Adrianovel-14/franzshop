@@ -41,6 +41,15 @@ const datosJson = JSON.stringify({ wa: whatsapp, base, sitio, p: mini, c: cats, 
 <script is:inline>if (location.search.includes('no-contar')) localStorage.setItem('umami.disabled', '1');</script>
 <!-- Umami: estadísticas de visitas (solo cuenta en franzshopp.com, no en localhost) -->
 <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="7f2a36d9-17fc-43d2-b410-125d6f5e96a6" data-domains="franzshopp.com"></script>
+<!-- Píxel de Meta: avisa a Facebook/Instagram qué pasa después del anuncio (visita, ver producto, agregar, pedido).
+     Solo en franzshopp.com y no si abro la tienda con ?no-contar (igual que Umami) -->
+<script is:inline define:vars={{ pixel: negocio.pixelMeta }}>
+  if (location.hostname.endsWith('franzshopp.com') && !localStorage.getItem('umami.disabled')) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixel);
+    fbq('track', 'PageView');
+  }
+</script>
 
 </head>
 <body>
@@ -93,6 +102,10 @@ const datosJson = JSON.stringify({ wa: whatsapp, base, sitio, p: mini, c: cats, 
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
           <span>TikTok <span class="social__n">· {negocio.tiktokSeguidores} seguidores</span></span>
         </a>
+        <a class="btn btn--line social" href={negocio.facebook} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.47A20.6 20.6 0 0 0 14.3 4.3c-2.24 0-3.78 1.37-3.78 3.88v2.32H8v3h2.52V21h2.98z"/></svg>
+          <span>Facebook</span>
+        </a>
       </div>
     </div>
     <div>
@@ -120,6 +133,7 @@ const datosJson = JSON.stringify({ wa: whatsapp, base, sitio, p: mini, c: cats, 
       <ul class="footer__links">
         <li><a href={`https://wa.me/${whatsapp}`}>WhatsApp +51 955 769 076</a></li>
         <li><a href={negocio.tiktok} target="_blank" rel="noopener">TikTok {negocio.tiktokUsuario}</a></li>
+        <li><a href={negocio.facebook} target="_blank" rel="noopener">Facebook FranzShopp</a></li>
         <li>Atención: {negocio.horario}</li>
         <li>Envíos a todo el Perú por {negocio.agencia}</li>
         <li>{negocio.recojo}</li>

@@ -105,7 +105,7 @@ const tienda = {
   areaServed: { '@type': 'Country', name: 'Perú' },
   // RUC y redes: le confirman a Google que la tienda y el TikTok son del mismo negocio
   taxID: negocio.ruc,
-  sameAs: [negocio.tiktok],
+  sameAs: [negocio.tiktok, negocio.facebook],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'ventas',

@@ -85,6 +85,10 @@ export const negocio = {
   tiktok: 'https://www.tiktok.com/@franzshopp',
   tiktokUsuario: '@franzshopp',
   tiktokSeguidores: '67 mil',
+  // Página de Facebook nueva (creada 2026-12-17 para Meta Ads; la vieja quedó en un perfil baneado)
+  facebook: 'https://www.facebook.com/profile.php?id=61597658733255',
+  // Píxel de Meta (conjunto de datos "Franzshopp web" del portafolio FranzShopp)
+  pixelMeta: '2249372442669418',
   // Envíos y pagos (página /envios-pagos-garantia/)
   agencia: 'Shalom',
   pagos: ['Yape', 'Plin', 'Transferencia bancaria', 'Tarjeta de crédito o débito'],
