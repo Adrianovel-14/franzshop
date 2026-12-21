@@ -19,6 +19,17 @@ const medir = (nombre: string, datos?: Record<string, string | number>) => {
 const meta = (evento: string, datos?: Record<string, unknown>) => {
   try { (window as any).fbq?.('track', evento, { currency: 'PEN', ...datos }); } catch {}
 };
+// ¿Vino de un anuncio pagado de Meta? Los enlaces de los anuncios traen utm_source=meta y utm_medium=paid.
+// Se recuerda 7 días en este navegador, para que siga valiendo si pasa a otros productos o vuelve después.
+const ANUNCIO = 'franzshopp-anuncio';
+const vieneDeAnuncio = () => {
+  const u = new URLSearchParams(location.search);
+  const ahora = u.get('utm_source') === 'meta' && u.get('utm_medium') === 'paid';
+  try {
+    if (ahora) localStorage.setItem(ANUNCIO, String(Date.now()));
+    return ahora || Date.now() - Number(localStorage.getItem(ANUNCIO) || 0) < 7 * 864e5;
+  } catch { return ahora; }
+};
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, txt?: string) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -35,6 +46,10 @@ export function iniciarTienda() {
   const link = (id: string) => `${base}/producto/${id}/`;
   const wa = (t: string) => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
   const avisame = (p: P) => wa(`Hola Franzshopp, ¿me avisan cuando tengan stock de: ${p.n}? ${D.sitio}/producto/${p.id}/`);
+  const deAnuncio = vieneDeAnuncio();
+  // "Hola Franzshopp, quiero…" pasa a "Hola Franzshopp, vi su anuncio y quiero…" (solo si vino de un anuncio)
+  const conAnuncio = (t: string) => !deAnuncio || t.includes('vi su anuncio') ? t
+    : t.replace(/^Hola Franzshopp, (¿?)(.)/, (_, p, c) => 'Hola Franzshopp, vi su anuncio' + (p ? '. ¿' + c.toUpperCase() : ' y ' + c));
   const hay = (id: string) => Object.hasOwn(byId, id);
   // en "Recomendados" y en búsquedas, lo que no tiene stock va al final
   const stockPrimero = (a: P, b: P) => (a.a ? 1 : 0) - (b.a ? 1 : 0);
@@ -79,7 +94,11 @@ export function iniciarTienda() {
   const total = () => lines().reduce((s, l) => s + l.p.p * l.n, 0);
   function mensaje() {
     const ls = lines();
-    if (!ls.length) return 'Hola Franzshopp, quisiera información sobre sus herramientas.';
+    if (!ls.length) {
+      // quien vino de un anuncio y está viendo un producto pregunta por ese producto
+      const p = deAnuncio ? byId[location.pathname.match(/\/producto\/([^/]+)/)?.[1] || ''] : undefined;
+      return p ? `Hola Franzshopp, quiero información de: ${p.n} (${soles(p.p)})` : 'Hola Franzshopp, quisiera información sobre sus herramientas.';
+    }
     return ['Hola Franzshopp, quiero hacer este pedido:', '', ...ls.map((l) => `• ${l.n} x ${l.p.n} — ${soles(l.p.p * l.n)}`), '', `Total: ${soles(total())}`, '', 'Mi nombre:', 'Envío (ciudad) o recojo en almacén:'].join('\n');
   }
   function add(id: string, n = 1) {
@@ -96,7 +115,7 @@ export function iniciarTienda() {
     $$('[data-cart-count]').forEach((x) => { x.textContent = String(n); x.hidden = !n; });
     $$('[data-cart-total]').forEach((x) => { x.textContent = soles(total()); });
     $$<HTMLAnchorElement>('[data-wa]').forEach((a) => { a.href = wa(mensaje()); });
-    $$('[data-msg]').forEach((x) => { x.textContent = mensaje(); });
+    $$('[data-msg]').forEach((x) => { x.textContent = conAnuncio(mensaje()); });
     $$('[data-add]').forEach((b) => {
       const k = cart[b.dataset.add!] || 0;
       b.classList.toggle('is-in', k > 0);
@@ -368,6 +387,8 @@ export function iniciarTienda() {
       }
       else if (txt.includes('me avisan cuando tengan stock')) medir('avisame', { producto: txt.split('stock de: ')[1]?.split('?')[0] || '' });
       else { medir('preguntar-whatsapp', { pagina: location.pathname }); meta('Contact'); }
+      // después de medir: el mensaje avisa que vino del anuncio (menos en reclamos y consultas de datos personales)
+      if (deAnuncio && !/libro-de-reclamaciones|privacidad/.test(location.pathname)) w.href = wa(conAnuncio(txt || mensaje()));
     }
     const a = tg.closest<HTMLElement>('[data-add]');
     if (a) {
