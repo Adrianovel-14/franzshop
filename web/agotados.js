@@ -13,4 +13,15 @@
 */
 window.FS_AGOTADOS = [
   // 'llave-ratchet-1-2',
+  // 2026-12-28: agotados (no están en el catálogo de WhatsApp). Cuando vuelvan, borrar su línea.
+  'taladro-percutor-86nm-20v',
+  'cabezal-taladro-percutor-86nm-20v',
+  'llave-de-impacto-600nm-42v',
+  'taladro-percutor-810w',
+  'cabezal-rectificadora-20v',
+  'casco-para-soldar-automatico-fotosensible',
+  'set-de-dados-de-alto-impacto-10-piezas',
+  'set-de-dados-tubulares-de-alto-impacto-3-piezas',
+  'combo-nivel-laser-pistola-de-pintar-lijadora-20v',
+  'carrito-de-herramientas-436-piezas',
 ];

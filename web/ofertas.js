@@ -56,4 +56,5 @@ window.FS_OFERTAS = {
   'elevador-de-succion-170-kg-20v': 385,
   'cabezal-elevador-de-succion-170-kg-20v': 240,
   'cabezal-llave-de-impacto-500nm-20v': 155,
+  'combo-rompe-perfora-y-corta-3-en-1-pro-20v': 720,
 };
