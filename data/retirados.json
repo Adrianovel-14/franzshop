@@ -2,32 +2,6 @@
  "nota": "Productos sacados de la tienda porque ya no están en el catálogo de WhatsApp. NO están agotados: se guardan aquí con todos sus datos y su foto (web/fotos) para volver a ponerlos cuando lleguen. Para volver a publicar uno, se mueve de aquí a web/data.js.",
  "productos": [
   {
-   "id": "nivel-laser-12-lineas-2-0-20v",
-   "nombre": "Nivel láser 12 líneas 2.0 20V",
-   "marca": "Total",
-   "cat": "medicion",
-   "precio": 440,
-   "incluye": "2 baterias 2ah, cargador, soporte imantado, maletin",
-   "uso": "guía para instalaciones de valdosas, cerámicas, estructuras, drywall, construcción",
-   "texto": "Incluye: 2 baterias 2ah, cargador, soporte imantado, maletin Utilidad: guía para instalaciones de valdosas, cerámicas, estructuras, drywall, construcción.",
-   "foto": "fotos/nivel-laser-12-lineas-2-0-20v.webp",
-   "original": "NIVEL LASER 12 LINEAS 2.0 20V TOTAL",
-   "retirado": "2026-12-09"
-  },
-  {
-   "id": "cabezal-nivel-laser-12-lineas-20v",
-   "nombre": "Cabezal nivel láser 12 líneas 20V",
-   "marca": "Total",
-   "cat": "cabezales",
-   "precio": 335,
-   "incluye": "soporte imantado, maletin",
-   "uso": "guía para instalaciones de valdosas, cerámicas, estructuras, drywall, construcción",
-   "texto": "Incluye: soporte imantado, maletin Utilidad: guía para instalaciones de valdosas, cerámicas, estructuras, drywall, construcción.",
-   "foto": "fotos/cabezal-nivel-laser-12-lineas-20v.webp",
-   "original": "CABEZAL NIVEL LASER 12 LINEAS 20V TOTAL",
-   "retirado": "2026-12-09"
-  },
-  {
    "id": "lijadora-orbital-delta-20v",
    "nombre": "Lijadora orbital delta 20V",
    "marca": "Total",
@@ -112,21 +86,6 @@
    "retirado": "2026-12-09"
   },
   {
-   "id": "cabezal-llave-de-impacto-500nm-20v",
-   "nombre": "Cabezal llave de impacto 500Nm 20V",
-   "marca": "Total",
-   "cat": "cabezales",
-   "precio": 165,
-   "potencia": "20V",
-   "incluye": "3 dados, un gancho",
-   "uso": "ajuste y desajuste fuerte, funciones de atornillado y perforación con su adaptador",
-   "texto": "Potencia: 20V Incluye: 3 dados, un gancho Utilidad para ajuste y desajuste fuerte, funciones de atornillado y perforación con su adaptador",
-   "foto": "fotos/cabezal-llave-de-impacto-500nm-20v.webp",
-   "original": "CABEZAL LLAVE DE IMPACTO 500NM 20V TOTAL",
-   "retirado": "2026-12-09",
-   "precioOferta": 155
-  },
-  {
    "id": "set-de-destornilladores-7-piezas",
    "nombre": "Set de destornilladores 7 piezas",
    "marca": "Wadfow",
@@ -164,20 +123,6 @@
    "texto": "Potencia: 20V Incluye: 4 baterias 5mha 20V, 2 baterias 4AH 20V, 2 cargadores 4A, maletín Utilidad para cualquier tipo de herramienta en marca total o marcas hermanas",
    "foto": "fotos/estacion-de-baterias-28a-20v.webp",
    "original": "ESTACION DE BATERIAS 28A 20V TOTAL",
-   "retirado": "2026-12-09"
-  },
-  {
-   "id": "cabezal-llave-de-impacto-1350nm-20v",
-   "nombre": "Cabezal llave de impacto 1350Nm 20V",
-   "marca": "Total",
-   "cat": "cabezales",
-   "precio": 320,
-   "potencia": "20V",
-   "incluye": "3 dados impacto 27, 30, 32 mm",
-   "uso": "ajuste y desajuste de pernos o tuercas grandes en vehículos y estructuras metálicas grandes",
-   "texto": "Potencia: 20V Incluye: 3 dados impacto 27, 30, 32 mm Utilidad para ajuste y desajuste de pernos o tuercas grandes en vehículos y estructuras metálicas grandes",
-   "foto": "fotos/cabezal-llave-de-impacto-1350nm-20v.webp",
-   "original": "CABEZAL LLAVE DE IMPACTO 1350NM 20V TOTAL",
    "retirado": "2026-12-09"
   },
   {

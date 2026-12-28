@@ -69,8 +69,10 @@ window.FS_DICCIONARIO = [
   'sopleteador = sopleteadora',
 
   // Medición
-  'tester = multitester',
-  'multimetro = multitester',
+  'tester = multitester, multimetro',
+  'multimetro = multimetro, multitester',
+  'buscapolo = detector de electricidad',
+  'probador de corriente = detector de electricidad',
   'cinta metrica = wincha',
   'flexometro = wincha',
   'metro = wincha',

@@ -36,9 +36,7 @@ window.FS_OFERTAS = {
   'llave-de-impacto-405nm-20v': 240,
   'lijadora-rotoorbital-20v': 190,
   'llave-de-impacto-550nm-20v': 365,
-  'amoladora-1000-20v': 310,
   'cabezal-taladro-percutor-166nm-20v': 300,
-  'cabezal-amoladora-1000-20v': 120,
   'cabezal-pistola-de-pintar-20v': 100,
   'cabezal-llave-de-impacto-405nm-20v': 125,
   'cabezal-llave-de-impacto-550nm-20v': 175,
@@ -54,4 +52,8 @@ window.FS_OFERTAS = {
   // 2026-12-09: precios del catálogo de WhatsApp revisado en vivo.
   'set-de-dados-de-alto-impacto-10-piezas': 39,
   'combo-atornillador-de-impacto-285nm-taladro-percutor-96nm-20v': 455,
+  // 2026-12-28: precios del catálogo de WhatsApp (bajaron los elevadores; la amoladora 1000 volvió a su precio normal)
+  'elevador-de-succion-170-kg-20v': 385,
+  'cabezal-elevador-de-succion-170-kg-20v': 240,
+  'cabezal-llave-de-impacto-500nm-20v': 155,
 };
