@@ -2,12 +2,13 @@
 # GitHub Pages ya no publica la tienda: solo redirige los links viejos
 #   adrianovel-14.github.io/franzshop/...  →  franzshopp.com
 # para que nadie llegue a una página rota y Google no vea la tienda repetida.
+# Además publica la maqueta del inventario (datos de ejemplo) en /franzshop/inventario/
 name: Redirigir links viejos a franzshopp.com
 
 on:
   push:
     branches: [main]
-    paths: ['.github/redireccion.html', '.github/workflows/pages.yml']
+    paths: ['.github/redireccion.html', '.github/workflows/pages.yml', 'inventario/maqueta/**']
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,8 @@ jobs:
           cp .github/redireccion.html _site/index.html
           cp .github/redireccion.html _site/404.html
           cp .github/redireccion.html _site/nuevo/index.html
+          cp -r inventario/maqueta _site/inventario
+          rm -f _site/inventario/preparar.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
